@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mucraft - Panel principal de gestión ganadera.">
+  <title>Mucraft | Panel Principal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/dashboard.css">
+  <link rel="stylesheet" href="./assets/css/usuarios.css">
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Barra Superior -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          id="sidebarToggleBtn"
+          type="button"
+          class="topbar-hamburger"
+          aria-label="Mostrar u ocultar menú lateral"
+        >
+          ☰
+        </button>
+
+        <a href="./dashboard.html" class="topbar-brand">
+          <img
+            src="./assets/img/mucraft-logo.svg"
+            alt="Logo Mucraft"
+            class="topbar-brand__logo"
+            width="38"
+            height="38"
+          >
+          <span class="topbar-brand__text">MUCRAFT</span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <button id="themeToggleBtn" type="button" class="theme-toggle-btn" title="Cambiar tema visual">
+          ◐ <span id="themeLabel">Tema Oscuro</span>
+        </button>
+
+        <button
+          id="userMenuTrigger"
+          type="button"
+          class="user-menu-trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <div class="user-name-label">
+            <span id="topbarUserName">Usuario</span>
+            <span id="topbarUserRole" class="user-role-sub">Rol</span>
+          </div>
+          <div id="topbarUserAvatar" class="user-avatar" aria-hidden="true">UM</div>
+        </button>
+
+        <div id="userDropdown" class="user-dropdown hidden" role="menu">
+          <div id="dropdownUserMeta" class="user-dropdown__header">Documento</div>
+          <button id="changePasswordBtn" type="button" class="user-dropdown__item" role="menuitem">
+            🔑 Cambiar Contraseña
+          </button>
+          <button id="logoutBtn" type="button" class="user-dropdown__item user-dropdown__item--danger" role="menuitem">
+            ⎋ Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Menú Lateral Colapsable (RF-06 + RNF-03) -->
+      <aside class="sidebar" aria-label="Menú principal de navegación">
+        <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+        <div class="session-widget" aria-live="polite">
+          <div class="session-widget__status">
+            <span id="sessionDot" class="session-dot"></span>
+            <span>Sesión activa</span>
+          </div>
+          <div class="session-widget__meta">
+            Cierre por inactividad en: <strong id="sessionCountdown">15:00</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Área Principal Dinámica -->
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initDashboardView } from './src/features/dashboard/index.js';
+    initDashboardView();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mucraft - Sistema de Gestión Ganadera. Inicio de sesión seguro.">
+  <title>Mucraft | Iniciar Sesión</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="authBrandTitle">
+      <header class="auth-brand">
+        <img
+          src="./assets/img/mucraft-logo.svg"
+          alt="Logo Mucraft"
+          class="auth-brand__logo"
+          width="52"
+          height="52"
+        >
+        <h1 id="authBrandTitle" class="auth-brand__title">MUCRAFT</h1>
+      </header>
+
+      <div id="authAlert" class="alert alert-danger hidden" role="alert"></div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="idTipoDocumento" class="form-label">Tipo de Documento</label>
+          <select id="idTipoDocumento" name="idTipoDocumento" class="form-control" required>
+            <option value="">Cargando tipos de documento...</option>
+          </select>
+          <span id="errorTipoDocumento" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="numeroDocumento" class="form-label">Número de Documento</label>
+          <input
+            id="numeroDocumento"
+            name="numeroDocumento"
+            type="text"
+            class="form-control"
+            placeholder="Ej. 1095933861"
+            autocomplete="username"
+            maxlength="30"
+            required
+          >
+          <span id="errorNumeroDocumento" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="contrasena" class="form-label">Contraseña</label>
+          <div class="input-with-action">
+            <input
+              id="contrasena"
+              name="contrasena"
+              type="password"
+              class="form-control"
+              placeholder="••••••••••••"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+            >
+            <button
+              id="togglePasswordBtn"
+              type="button"
+              class="input-action-btn"
+              aria-label="Mostrar u ocultar contraseña"
+              aria-pressed="false"
+              title="Mostrar contraseña"
+            >
+              👁
+            </button>
+          </div>
+          <span id="errorContrasena" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="auth-actions-row">
+          <button id="openRecoverModalBtn" type="button" class="auth-link">
+            ¿Recuperar Contraseña?
+          </button>
+        </div>
+
+        <button id="loginSubmitBtn" type="submit" class="btn btn-light auth-submit-btn">
+          INGRESAR
+        </button>
+      </form>
+    </section>
+
+    <p class="auth-footer-note">
+      Mucraft · Sistema de Gestión Ganadera · Acceso protegido
+    </p>
+  </main>
+
+  <!-- Modal informativo de recuperación de contraseña -->
+  <div id="recoverModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recoverModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="recoverModalTitle">Recuperación de Contraseña</h3>
+        <button id="closeRecoverModalBtn" type="button" class="modal-close-btn" aria-label="Cerrar ventana">
+          ×
+        </button>
+      </div>
+      <p>
+        Por políticas de seguridad de Mucraft (RNF-05), las contraseñas se almacenan cifradas de forma irreversible.
+        Si olvidó su clave o su usuario fue bloqueado, solicite el restablecimiento directamente al Administrador de su finca.
+      </p>
+      <button id="acceptRecoverModalBtn" type="button" class="btn btn-primary">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initLoginView } from './src/features/auth/index.js';
+    initLoginView();
+  </script>
+</body>
+</html>
